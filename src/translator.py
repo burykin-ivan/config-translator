@@ -6,9 +6,10 @@ from lark import Lark, Tree
 
 
 GRAMMAR_PATH = Path(__file__).with_name("grammar.lark")
+
 PARSER = Lark(
     GRAMMAR_PATH.read_text(encoding="utf-8"),
-    parser="lalr",
+    parser="earley",
     maybe_placeholders=False,
 )
 
