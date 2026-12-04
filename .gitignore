@@ -1,0 +1,15 @@
+# Виртуальное окружение и кэш Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Артефакты сборки и архивы
+/build/
+/dist/
+*.zip
+*.tar.gz
+
+# Локальные настройки редакторов
+.vscode/
+.idea/

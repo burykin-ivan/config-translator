@@ -1,0 +1,20 @@
+start: dictionary
+
+dictionary: "[" [entry ("," entry)* ","?] "]"
+entry: NAME "=>" value
+
+?value: NUMBER -> number
+      | STRING -> string
+      | dictionary
+
+NAME: /[a-z]+/
+NUMBER: /\d*\.\d+/
+STRING: /q\([^)]*\)/
+
+LINE_COMMENT: /\\[^\r\n]*/
+BLOCK_COMMENT: /\{[^}]*\}/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
